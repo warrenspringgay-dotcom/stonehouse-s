@@ -34,16 +34,16 @@ const localAreas = [
 ];
 
 export const metadata: Metadata = {
-  title: "Fish and Chips Lingdale, Boosbeck & Skelton | Stonehouse’s",
+  title: { absolute: "Fish & Chips Lingdale | Menu & Hours | Stonehouse’s" },
   description:
-    "Stonehouse’s Fish & Chips is a local village chip shop in Lingdale, serving freshly cooked fish and chips for Lingdale, Boosbeck, Moorsholm, Skelton, Brotton, Loftus, Saltburn and Guisborough.",
+    "View the menu, prices and opening times for Stonehouse’s in Lingdale. Call 01287 658777 for collection from Guisborough, Boosbeck, Skelton and nearby villages.",
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
-    title: "Fish and Chips Lingdale, Boosbeck & Skelton | Stonehouse’s",
+    title: "Fish & Chips Lingdale | Menu & Hours | Stonehouse’s",
     description:
-      "Stonehouse’s Fish & Chips on High Street, Lingdale. Freshly cooked fish and chips for Lingdale, Boosbeck, Skelton, Brotton, Loftus, Saltburn and nearby villages.",
+      "Fish and chips at 1 High Street, Lingdale. View our menu and opening times, with call-ahead collection for Guisborough, Boosbeck, Skelton and nearby villages.",
     url: pageUrl,
     siteName: "Stonehouse’s Fish & Chips",
     images: [
@@ -276,7 +276,7 @@ export default function FishAndChipsLingdalePage() {
               Local Area
             </p>
             <h2 className="mt-3 font-serif text-4xl font-black md:text-5xl">
-              Serving Lingdale, Boosbeck, Skelton and nearby villages
+              Collecting from Guisborough, Boosbeck or Skelton?
             </h2>
             <p className="mt-5 leading-8 text-zinc-300">
               Stonehouse’s Fish & Chips is based on High Street in Lingdale,
@@ -287,9 +287,22 @@ export default function FishAndChipsLingdalePage() {
               and collect freshly cooked chip-shop favourites.
             </p>
             <p className="mt-4 leading-7 text-zinc-400">
-              We are also useful for people travelling through East Cleveland or
-              heading towards the coast from the Whitby direction.
-              </p>
+              Travelling from Guisborough, Boosbeck or Skelton? Collection is
+              from our Lingdale shop at 1 High Street, TS12 3DZ. Check the opening
+              times below before setting off, view the full menu for current
+              prices, and call 01287 658777 to place your collection order.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-4">
+              <Link href="/#menu" className="font-bold text-[#d4b56b] underline underline-offset-4">
+                Menu &amp; prices
+              </Link>
+              <a href="#opening-times" className="font-bold text-[#d4b56b] underline underline-offset-4">
+                Opening times
+              </a>
+              <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-[#d4b56b] underline underline-offset-4">
+                Directions to Lingdale
+              </a>
+            </div>
           </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -365,7 +378,7 @@ export default function FishAndChipsLingdalePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
+      <section id="opening-times" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 md:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 shadow-2xl">
             <Clock className="mb-4 h-8 w-8 text-[#d4b56b]" />

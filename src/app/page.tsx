@@ -447,6 +447,11 @@ function VisitSection() {
             <p>1 High Street, Lingdale</p>
             <p>Saltburn, TS12 3DZ</p>
             <p>
+              Coming from Guisborough, Boosbeck or Skelton? Our shop is at
+              1 High Street in Lingdale. Check the opening times below, then
+              call ahead to order for collection.
+            </p>
+            <p>
               <a href={PHONE_HREF} className="font-bold text-[#d4b56b] hover:text-[#ead39a]">
                 {PHONE_DISPLAY}
               </a>

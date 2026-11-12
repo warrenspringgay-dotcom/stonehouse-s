@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s | Stonehouse’s Fish & Chips",
   },
   description:
-    "Stonehouse’s Fish & Chips in Lingdale, Saltburn. A local village fish and chip shop at 1 High Street, family run since 1999, serving freshly cooked fish and chips.",
+    "Stonehouse’s Fish & Chips, 1 High Street, Lingdale. View our menu, prices and opening times. Call ahead for collection from Guisborough, Boosbeck or Skelton.",
   keywords: [
     "Stonehouse’s fish and chips",
     "Stonehouses fish and chips",
