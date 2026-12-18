@@ -16,5 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    { url: `${siteUrl}/menu`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${siteUrl}/our-history`, changeFrequency: "monthly", priority: 0.8 },
   ];
 }

@@ -34,16 +34,17 @@ const localAreas = [
 ];
 
 export const metadata: Metadata = {
-  title: { absolute: "Fish & Chips Lingdale | Menu & Hours | Stonehouse’s" },
+  title: { absolute: "Traditional Fish & Chips Lingdale | Stonehouse’s" },
   description:
-    "View the menu, prices and opening times for Stonehouse’s in Lingdale. Call 01287 658777 for collection from Guisborough, Boosbeck, Skelton and nearby villages.",
+    "Traditional fish and chips cooked in beef dripping at Stonehouse’s, Lingdale. See our menu and opening times or call 01287 658777 for collection.",
   alternates: {
     canonical: pageUrl,
   },
+  twitter: { card: "summary_large_image", title: "Traditional Fish & Chips Lingdale | Stonehouse’s", description: "Traditional fish and chips cooked in beef dripping. Menu, prices and opening times in Lingdale.", images: ["/images/stonehouses-fish-and-chips-branded.png"] },
   openGraph: {
-    title: "Fish & Chips Lingdale | Menu & Hours | Stonehouse’s",
+    title: "Traditional Fish & Chips Lingdale | Stonehouse’s",
     description:
-      "Fish and chips at 1 High Street, Lingdale. View our menu and opening times, with call-ahead collection for Guisborough, Boosbeck, Skelton and nearby villages.",
+      "Traditional beef-dripping fish and chips at 1 High Street, Lingdale. View our menu and hours, or call ahead for collection.",
     url: pageUrl,
     siteName: "Stonehouse’s Fish & Chips",
     images: [
@@ -189,12 +190,13 @@ export default function FishAndChipsLingdalePage() {
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-300 md:text-xl">
               Stonehouse’s Fish & Chips is a local village chip shop on High
-              Street in Lingdale, serving freshly cooked fish and chips for
+              Street in Lingdale, cooking traditional fish and chips in beef dripping for
               Lingdale, Boosbeck, Moorsholm, Skelton, Brotton, Loftus, Saltburn,
               Guisborough and nearby villages.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/menu" className="rounded-2xl bg-[#b89757] px-6 py-3 font-black text-black hover:bg-[#d4b56b]">View Menu &amp; Prices</Link>
               <a
                 href={phoneHref}
                 className="inline-flex items-center gap-2 rounded-2xl bg-[#b89757] px-6 py-3 font-black text-black shadow-lg shadow-[#b89757]/20 transition hover:bg-[#d4b56b]"
@@ -249,9 +251,7 @@ export default function FishAndChipsLingdalePage() {
                 deals.
               </p>
               <p>
-                The shop is family run, local, and built around simple food done
-                properly — freshly cooked, served hot and made for regulars,
-                families, workers and anyone passing through the village.
+                In the same family for over 150 years, Stonehouse’s still cooks traditionally in beef dripping. <Link href="/our-history" className="font-bold text-[#d4b56b] underline underline-offset-4">Read about our family heritage and cooking methods.</Link>
               </p>
             </div>
           </div>
@@ -293,7 +293,7 @@ export default function FishAndChipsLingdalePage() {
               prices, and call 01287 658777 to place your collection order.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-4">
-              <Link href="/#menu" className="font-bold text-[#d4b56b] underline underline-offset-4">
+              <Link href="/menu" className="font-bold text-[#d4b56b] underline underline-offset-4">
                 Menu &amp; prices
               </Link>
               <a href="#opening-times" className="font-bold text-[#d4b56b] underline underline-offset-4">
@@ -369,7 +369,7 @@ export default function FishAndChipsLingdalePage() {
 
           <div className="mt-8 text-center">
             <Link
-              href="/#menu"
+              href="/menu"
               className="inline-flex items-center gap-2 rounded-2xl bg-[#b89757] px-6 py-3 font-black text-black transition hover:bg-[#d4b56b]"
             >
               View Full Menu

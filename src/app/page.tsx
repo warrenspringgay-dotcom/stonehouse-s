@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import StonehouseMenu from "@/components/StonehouseMenu";
 
 const BUSINESS_NAME = "Stonehouse’s Fish & Chips";
 const SITE_URL = "https://www.stonehouseschipshop.co.uk";
@@ -73,83 +74,6 @@ const galleryImages = [
   },
 ];
 
-const menuSections = [
-  {
-    title: "Fish & Chips",
-    items: [
-      ["Small Cod & Chips", "£9.00"],
-      ["Large Cod & Chips", "£10.20"],
-      ["Large Hake & Chips", "£8.50"],
-      ["Small Cod", "£6.60"],
-      ["Large Cod", "£7.50"],
-      ["Fish Bites", "£6.30"],
-      ["Scampi Only", "£5.20"],
-    ],
-  },
-  {
-    title: "Meal Deals",
-    items: [
-      ["Small Cod Meal Deal", "£11.20"],
-      ["Large Cod Meal Deal", "£12.20"],
-      ["Sausage Meal Deal", "£6.00"],
-      ["Kids Meal", "£4.20"],
-      ["Kids Fish & Chips", "£4.70"],
-      ["Scampi, Chips & Peas", "£8.30"],
-    ],
-  },
-  {
-    title: "Chips & Classics",
-    items: [
-      ["Small Chips", "£2.50"],
-      ["Large Chips", "£3.00"],
-      ["Salt n Pepper Chips", "£2.90"],
-      ["Cheesy Chips", "£3.50"],
-      ["Small Sausage", "£1.60"],
-      ["Large Sausage", "£2.20"],
-      ["Footlong Sausage", "£3.20"],
-      ["Spam Fritter", "£1.80"],
-      ["Battered Beef Burger", "£2.00"],
-      ["Chip Buttie", "£3.00"],
-    ],
-  },
-  {
-    title: "Chicken & Extras",
-    items: [
-      ["Southern Fried Chicken Goujons (4)", "£4.00"],
-      ["Chicken Burger in a Bun", "£3.50"],
-      ["Chicken Nuggets (6)", "£2.50"],
-      ["Popcorn Chicken", "£3.50"],
-      ["Shredded Chilli Chicken", "£3.50"],
-      ["Mozzarella Dipperz & Dip", "£2.90"],
-      ["Fish Pattie", "£2.50"],
-    ],
-  },
-  {
-    title: "Sides & Sauces",
-    items: [
-      ["Curry", "£1.50"],
-      ["Mushy Peas", "£1.50"],
-      ["Gravy", "£1.50"],
-      ["Homemade Garlic Sauce", "£1.10"],
-      ["Homemade Tartare", "£1.10"],
-      ["Heinz Tomato Sauce", "50p"],
-      ["Breadbun", "60p"],
-      ["Onion Rings (4)", "£1.50"],
-      ["Pineapple Ring", "£1.00"],
-      ["Pickled Egg", "90p"],
-    ],
-  },
-  {
-    title: "Drinks",
-    items: [
-      ["Cans & Water", "£1.20"],
-      ["Hot Drinks", "£1.10"],
-      ["Kids Cup Drinks", "60p"],
-      ["Vinegar Bottle", "£1.50"],
-    ],
-  },
-];
-
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
@@ -164,7 +88,9 @@ const structuredData = {
   ],
   priceRange: "£",
   servesCuisine: ["Fish and chips", "British", "Takeaway"],
-  foundingDate: "1999",
+  hasMenu: `${SITE_URL}/menu`,
+  menu: `${SITE_URL}/menu`,
+  hasMap: GOOGLE_MAPS_URL,
   acceptsReservations: false,
   address: {
     "@type": "PostalAddress",
@@ -184,7 +110,7 @@ const structuredData = {
     },
   ],
   description:
-    "Stonehouse’s Fish & Chips is a local village fish and chip shop in Lingdale, family run since 1999, serving freshly cooked fish and chips with friendly service.",
+    "Stonehouse’s Fish & Chips is a local village fish and chip shop in Lingdale, in the same family for over 150 years, serving traditional fish and chips cooked in beef dripping.",
 };
 
 export default function HomePage() {
@@ -199,7 +125,7 @@ export default function HomePage() {
       <HeroSection />
       <TrustStrip />
       <IntroSection />
-      <MenuSection />
+      <StonehouseMenu />
       <GallerySection />
       <VisitSection />
       <ContactSection />
@@ -228,20 +154,18 @@ function HeroSection() {
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-300 md:text-xl">
-            Stonehouse’s is a local village fish and chip shop, family run since
-            1999. Freshly cooked food, proper chip-shop favourites and friendly
-            service from a shop at the heart of Lingdale.
+            Over 150 years in the same family. Still traditionally cooked in beef dripping. Visit Stonehouse’s on Lingdale High Street for freshly cooked fish, proper chips and friendly service.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/fish-and-chips-lingdale"
+              href="/our-history"
               className="inline-flex items-center gap-2 rounded-2xl border border-white/20 px-6 py-3 font-black text-white transition hover:bg-white/10"
             >
-              Fish & Chips Lingdale
+              Our History
             </Link>
             <a
-              href="#menu"
+              href="/menu"
               className="inline-flex items-center gap-2 rounded-2xl bg-[#b89757] px-6 py-3 font-black text-black shadow-lg shadow-[#b89757]/20 transition hover:bg-[#d4b56b]"
             >
               <Utensils className="h-5 w-5" />
@@ -257,7 +181,7 @@ function HeroSection() {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            {["Family run since 1999", "Freshly cooked", "Local village favourite"].map(
+            {["Over 150 years in the same family", "Cooked in beef dripping", "Local village favourite"].map(
               (item) => (
                 <span
                   key={item}
@@ -313,26 +237,26 @@ function TrustStrip() {
 
 function IntroSection() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
+    <section id="heritage" className="mx-auto max-w-7xl scroll-mt-32 px-5 py-20 md:px-8">
       <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.35em] text-[#d4b56b]">
-            Family Run Since 1999
+            Our Family Heritage
           </p>
           <h2 className="mt-4 font-serif text-4xl font-black leading-tight md:text-5xl">
-            A proper local village chippy.
+            Over 150 years of family tradition.
           </h2>
           <div className="mt-6 space-y-5 text-lg leading-8 text-zinc-300">
             <p>
-              Stonehouse’s is built around simple things done properly: freshly
-              cooked fish, good chips, friendly service and a menu locals can
-              rely on.
+              Stonehouse’s has been in the same family for over 150 years. Our family tradition lives on in the way we cook today: traditional fish and chips fried in beef dripping for that distinctive chip-shop flavour.
             </p>
             <p>
               Whether you are calling in for tea, collecting a family order or
               grabbing something quick, the aim is the same every time: proper
               fish and chips without fuss.
             </p>
+            <Link href="/our-history" className="inline-flex font-bold text-[#d4b56b] underline underline-offset-4">Discover our family history and traditional cooking</Link>
+            <p className="text-base">Visiting from Boosbeck, Skelton, Moorsholm or Guisborough? <Link href="/fish-and-chips-lingdale" className="font-bold text-[#d4b56b] underline underline-offset-4">Plan your visit to Lingdale</Link>.</p>
           </div>
         </div>
 
@@ -350,54 +274,9 @@ function IntroSection() {
   );
 }
 
-function MenuSection() {
-  return (
-    <section id="menu" className="border-y border-white/10 bg-zinc-950/80 py-20">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="mx-auto mb-10 max-w-3xl text-center">
-          <p className="text-xs font-black uppercase tracking-[0.35em] text-[#d4b56b]">
-            Our Menu
-          </p>
-          <h2 className="mt-3 font-serif text-4xl font-black md:text-5xl">
-            Freshly cooked favourites
-          </h2>
-          <p className="mt-4 leading-7 text-zinc-300">
-            Fish and chips, chip-shop classics, sides, sauces and family
-            favourites from Stonehouse’s in Lingdale.
-          </p>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {menuSections.map((section) => (
-            <div key={section.title} className="rounded-3xl border border-[#b89757]/30 bg-[#0b0d0b] p-5 shadow-xl">
-              <h3 className="rounded-2xl bg-[#b89757]/10 px-4 py-3 text-center text-sm font-black uppercase tracking-[0.2em] text-[#ead39a]">
-                {section.title}
-              </h3>
-
-              <div className="mt-5 space-y-3">
-                {section.items.map(([name, price]) => (
-                  <div key={name} className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-3 last:border-b-0">
-                    <span className="text-sm font-medium text-zinc-100">{name}</span>
-                    <span className="shrink-0 font-black text-white">{price}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 text-zinc-500">
-          Menu prices shown from the current board. Prices and availability can vary. Please check in-store or call the shop
-          for the latest menu information.
-        </p>
-      </div>
-    </section>
-  );
-}
-
 function GallerySection() {
   return (
-    <section id="gallery" className="mx-auto max-w-7xl px-5 py-20 md:px-8">
+    <section id="gallery" className="scroll-mt-32 mx-auto max-w-7xl px-5 py-20 md:px-8">
       <div className="mb-10 max-w-3xl">
         <p className="text-xs font-black uppercase tracking-[0.35em] text-[#d4b56b]">
           Fresh From Stonehouse’s
@@ -437,7 +316,7 @@ function GallerySection() {
 
 function VisitSection() {
   return (
-    <section id="visit" className="mx-auto max-w-7xl px-5 py-20 md:px-8">
+    <section id="visit" className="scroll-mt-32 mx-auto max-w-7xl px-5 py-20 md:px-8">
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 shadow-2xl">
           <MapPin className="mb-4 h-8 w-8 text-[#d4b56b]" />
@@ -537,7 +416,7 @@ function OpeningRow({ day, time }: { day: string; time: string }) {
 
 function ContactSection() {
   return (
-    <section id="contact" className="border-y border-white/10 bg-zinc-950/80 py-20">
+    <section id="contact" className="scroll-mt-32 border-y border-white/10 bg-zinc-950/80 py-20">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 md:px-8 lg:grid-cols-[1fr_0.9fr]">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.35em] text-[#d4b56b]">
@@ -654,7 +533,7 @@ function SisterShopSection() {
 
 function ReviewSection() {
   return (
-    <section id="reviews" className="mx-auto max-w-7xl px-5 py-20 md:px-8">
+    <section id="reviews" className="scroll-mt-32 mx-auto max-w-7xl px-5 py-20 md:px-8">
       <div className="rounded-[2rem] border border-[#b89757]/25 bg-white/[0.04] p-8 text-center shadow-2xl">
         <p className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.35em] text-[#d4b56b]">
           <Star className="h-4 w-4" />

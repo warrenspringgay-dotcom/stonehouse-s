@@ -7,11 +7,11 @@ const siteUrl = "https://www.stonehouseschipshop.co.uk";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Stonehouse’s Fish & Chips | Lingdale Fish and Chips",
+    default: "Stonehouse’s Fish & Chips Lingdale | 150 Years of Tradition",
     template: "%s | Stonehouse’s Fish & Chips",
   },
   description:
-    "Stonehouse’s Fish & Chips, 1 High Street, Lingdale. View our menu, prices and opening times. Call ahead for collection from Guisborough, Boosbeck or Skelton.",
+    "Traditional fish and chips in Lingdale, cooked in beef dripping. In the same family for over 150 years. View our menu, prices and opening times.",
   keywords: [
     "Stonehouse’s fish and chips",
     "Stonehouses fish and chips",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Stonehouse’s Fish & Chips | Lingdale",
     description:
-      "A local village fish and chip shop in Lingdale, Saltburn. Family run since 1999.",
+      "Over 150 years in the same family. Traditional fish and chips cooked in beef dripping in Lingdale.",
     url: siteUrl,
     siteName: "Stonehouse’s Fish & Chips",
     images: [
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Stonehouse’s Fish & Chips | Lingdale",
     description:
-      "Local village fish and chips in Lingdale, family run since 1999.",
+      "Traditional Lingdale fish and chips, cooked in beef dripping. Over 150 years in the same family.",
     images: ["/images/stonehouses-fish-and-chips-branded.png"],
   },
   alternates: {

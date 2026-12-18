@@ -11,11 +11,11 @@ export default function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-bold text-zinc-300 md:flex">
-          <Link className="hover:text-white" href="/#menu">
+          <Link className="hover:text-white" href="/menu">
             Menu
           </Link>
-          <Link className="hover:text-white" href="/#gallery">
-            Food
+          <Link className="hover:text-white" href="/our-history">
+            Our History
           </Link>
           <Link className="hover:text-white" href="/#visit">
             Visit
@@ -38,13 +38,13 @@ export default function SiteHeader() {
 
       <nav className="border-t border-white/10 px-3 py-2 md:hidden">
         <div className="mx-auto grid max-w-7xl grid-cols-4 gap-2 text-center text-xs font-black text-zinc-300">
-          <Link href="#menu" className="rounded-xl border border-white/10 bg-white/[0.04] px-2 py-2 hover:text-white">
+          <Link href="/menu" className="rounded-xl border border-white/10 bg-white/[0.04] px-2 py-2 hover:text-white">
             Menu
           </Link>
-          <Link href="#gallery" className="rounded-xl border border-white/10 bg-white/[0.04] px-2 py-2 hover:text-white">
-            Food
+          <Link href="/our-history" className="rounded-xl border border-white/10 bg-white/[0.04] px-2 py-2 hover:text-white">
+            History
           </Link>
-          <Link href="#visit" className="rounded-xl border border-white/10 bg-white/[0.04] px-2 py-2 hover:text-white">
+          <Link href="/#visit" className="rounded-xl border border-white/10 bg-white/[0.04] px-2 py-2 hover:text-white">
             Visit
           </Link>
           <a href={PHONE_HREF} className="rounded-xl border border-[#b89757]/40 bg-[#b89757]/10 px-2 py-2 text-[#ead39a] hover:text-white">

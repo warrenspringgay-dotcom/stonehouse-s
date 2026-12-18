@@ -16,9 +16,7 @@ export default function SiteFooter() {
             Stonehouse’s
           </h2>
           <p className="mt-3 max-w-md leading-7">
-            A local village fish and chip shop in Lingdale, family run since
-            1999. Freshly cooked food, friendly service and proper village
-            takeaway favourites.
+            Traditional fish and chips in Lingdale, in the same family for over 150 years. Still cooked traditionally in beef dripping.
           </p>
         </div>
 
@@ -29,10 +27,12 @@ export default function SiteFooter() {
             <p>1 High Street</p>
             <p>Lingdale, Saltburn</p>
             <p>TS12 3DZ</p>
-            <Link href="#menu" className="block text-[#d4b56b] hover:text-[#ead39a]">
+            <Link href="/menu" className="block text-[#d4b56b] hover:text-[#ead39a]">
               View Menu
             </Link>
-            <Link href="#contact" className="block text-[#d4b56b] hover:text-[#ead39a]">
+            <Link href="/our-history" className="block text-[#d4b56b] hover:text-[#ead39a]">Our History</Link>
+            <Link href="/fish-and-chips-lingdale" className="block text-[#d4b56b] hover:text-[#ead39a]">Lingdale & nearby villages</Link>
+            <Link href="/#contact" className="block text-[#d4b56b] hover:text-[#ead39a]">
               Contact
             </Link>
           </div>
