@@ -255,6 +255,12 @@ function IntroSection() {
               grabbing something quick, the aim is the same every time: proper
               fish and chips without fuss.
             </p>
+            <div className="rounded-2xl border border-[#b89757]/20 bg-white/[0.04] p-5">
+              <h3 className="font-serif text-xl font-bold text-white">Food safety behind the scenes</h3>
+              <p className="mt-2 text-base leading-7 text-zinc-300">
+                Our kitchen uses <a href="https://temptake.com/fish-and-chip-shop-food-safety-app" className="font-bold text-[#d4b56b] underline underline-offset-4 hover:text-white">TempTake</a>, developed by our own business owner, to help manage daily food safety checks and kitchen records.
+              </p>
+            </div>
             <Link href="/our-history" className="inline-flex font-bold text-[#d4b56b] underline underline-offset-4">Discover our family history and traditional cooking</Link>
             <p className="text-base">Visiting from Boosbeck, Skelton, Moorsholm or Guisborough? <Link href="/fish-and-chips-lingdale" className="font-bold text-[#d4b56b] underline underline-offset-4">Plan your visit to Lingdale</Link>.</p>
           </div>
